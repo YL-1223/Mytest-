@@ -46,12 +46,47 @@ public class switch其他语法 {
                 yield "二";
             }
             default ->{
-                yield "没有";
+              yield "没有"; //default是必要的加的，不加用->格式会报错
             }
         };
         System.out.println(name);
 
+
+        //练习 用switch模拟计算机
+        int a = 10;
+        int b = 20;
+        String operater = "*";
+        int  result = switch (operater){
+            case "+" -> a + b; //一行的这样写也可以
+            case "-" -> {
+                int sum = a - b;
+                yield sum;
+            }case "*" -> {
+                int sum = a * b;
+                yield sum;
+            }case "/" -> {
+                int sum = a / b;
+                yield sum;
+            }default -> 0;
+        };
+        System.out.println(result);
+
 //    switch和if第三种格式的各自使用场景
+//        if语句 用于对范围的判断
+//        if语句 判断 if，if else，else
+
+//        switch语句 case的值是有限的 效率更高
+//        把所有选择一一列举 根据不同条件任选其一
+//        执行流程 先计算表达式的值 再根据表达式的值和case匹配 不匹配就default
+        /*语法细节
+        * 结果 要匹配的值 (字符/整数byte short int/枚举/字符串)
+        * case 被匹配的值 真实值 不能重复
+        * break 中断
+        * 在switch前加入变量 case下用yield 将结果赋值给变量 这样在switch外也可以用结果*/
+
+
+
+
     }
 
 }
